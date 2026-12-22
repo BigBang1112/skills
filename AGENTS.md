@@ -5,7 +5,7 @@ Skills for the tech and the writing live in [.agents/skills](.agents/skills). Re
 ## Before a change
 
 - Read `README.md`, `PLAN.md` if there is one, and the closest existing code.
-- If the repository has a `PLAN.md`, write the decision for a new feature into it first, and keep it short and current. If it doesn't, don't create one unless asked.
+- If the repository has a `PLAN.md`, write the decision for a new feature into it first, and keep it short and current. If it doesn't, don't create one unless asked or setting up a new repository.
 - Prefer the platform and packages already in use. Give a reason for every new dependency.
 
 ## While working
