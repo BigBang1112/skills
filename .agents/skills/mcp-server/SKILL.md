@@ -30,3 +30,67 @@ Good: Sharing is off in Notes. Ask the user to turn on Settings > Agents.
 
 - **Never write to stdout** in a stdio server, it carries the protocol. Logs go to stderr.
 - SDKs may hide error messages from the agent. Test the tool list, one call, and one refusal with a real client.
+
+## Example in C#
+
+A stdio server with the `ModelContextProtocol` and `Microsoft.Extensions.Hosting` packages. `NoteStore` stands for your own service.
+
+```cs
+var builder = Host.CreateApplicationBuilder(args);
+
+// Stdout carries the protocol
+builder.Logging.AddConsole(options => options.LogToStandardErrorThreshold = LogLevel.Trace);
+
+builder.Services.AddSingleton<NoteStore>();
+builder.Services.AddMcpServer()
+    .WithStdioServerTransport()
+    .WithTools<NoteTools>();
+
+await builder.Build().RunAsync();
+```
+
+```cs
+[McpServerToolType]
+internal sealed class NoteTools(NoteStore store)
+{
+    [McpServerTool(Name = "read_note", ReadOnly = true)]
+    [Description("Returns the text of one note. Get the ID from search_notes first.")]
+    public string ReadNote([Description("Note ID, such as n1")] string id)
+    {
+        return store.Find(id)
+            ?? throw new McpException($"There is no note '{id}'. Call search_notes to get a valid ID.");
+    }
+}
+```
+
+Throw `McpException` for a refusal, because the agent gets its message. Any other exception reaches the agent only as a generic error.
+
+The test starts the real server. Reference the server project from the test project, so that its DLL is copied next to the tests.
+
+```cs
+[IntegrationTest]
+public sealed class NoteServerTests
+{
+    [Test]
+    public async Task AgentLearnsWhyANoteIsRefused(CancellationToken cancellationToken)
+    {
+        // Arrange
+        var transport = new StdioClientTransport(new StdioClientTransportOptions
+        {
+            Command = "dotnet",
+            Arguments = [Path.Combine(AppContext.BaseDirectory, "App.Mcp.dll")],
+        });
+        await using var client = await McpClient.CreateAsync(transport, cancellationToken: cancellationToken);
+
+        // Act
+        var tools = await client.ListToolsAsync(cancellationToken: cancellationToken);
+        var refusal = await client.CallToolAsync(
+            "read_note", new Dictionary<string, object?> { ["id"] = "n9" }, cancellationToken: cancellationToken);
+
+        // Assert
+        await Assert.That(tools.Select(tool => tool.Name)).Contains("read_note");
+        await Assert.That(refusal.IsError).IsTrue();
+        await Assert.That(refusal.Content.OfType<TextContentBlock>().Single().Text).Contains("Call search_notes");
+    }
+}
+```
