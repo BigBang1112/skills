@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main] # pull requests and release tags run it through their own triggers
   pull_request:
   workflow_call:
 
