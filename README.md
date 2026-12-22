@@ -2,7 +2,7 @@
 
 Skills that teach coding agents how I build .NET projects and write about them. They follow the open `SKILL.md` format and are made for Claude Code, Codex, and other agents that support it.
 
-These are my own conventions, not general best practices. Fork the repository if yours differ.
+These are my own conventions. Fork the repository if yours differ.
 
 ## Skills
 
