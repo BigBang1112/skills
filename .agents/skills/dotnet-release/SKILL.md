@@ -48,6 +48,15 @@ If it fails, update the package. When there is no fixed version, let the user de
 - Attest packages with `actions/attest-build-provenance`.
 - **Smoke-test the published output**, not the build folder. Trimming and NativeAOT break things that unit tests never see.
 
+For a NuGet package, copy [publish.yml](assets/publish.yml) to `.github/workflows/` and replace `My.Library` and its smoke test. It needs the CI workflow from the `dotnet-repo-setup` skill. Before the first release, a person has to:
+
+1. Add a trusted publishing policy on NuGet.org with the repository owner, repository name, and `publish.yml`.
+2. Set the `NUGET_USER` repository variable to their NuGet.org username.
+
+The template gives every package the version of the tag. When packages have their own versions, take them from the project files and push only the ones that changed.
+
+A desktop app starts like this:
+
 ```yml
 on:
   push:
