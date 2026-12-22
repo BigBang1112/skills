@@ -13,7 +13,8 @@ Put the rules in the build before the first feature. A rule that fails the build
 2. Copy [assets](assets) to the root, `ci.yml` to `.github/workflows/`. Replace `App` with the solution name.
 3. Create `App.slnx`, `src/`, and `tests/`. Set `TargetFramework` or `TargetFrameworks` in each `.csproj`, because a shared `TargetFramework` makes multi-targeted projects build only that one. Run `dotnet new gitignore`.
 4. Add the test project and its convention test (see the `dotnet-testing` skill).
-5. Build one working slice at a time, each with tests.
+5. Run `dotnet format whitespace App.slnx` once. Some `dotnet new` templates write a byte order mark, which the format check in CI rejects.
+6. Build one working slice at a time, each with tests.
 
 For an existing repository, add one gate at a time and keep its target frameworks and formatting.
 
