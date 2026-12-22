@@ -1,0 +1,15 @@
+{
+  "name": "bigbang1112",
+  "owner": {
+    "name": "BigBang1112"
+  },
+  "description": "Skills for .NET projects, MCP servers, and writing",
+  "plugins": [
+    {
+      "name": "skills",
+      "source": "./",
+      "description": "C# style, .NET setup, testing and releases, MCP servers, READMEs, release notes, and writing style",
+      "skills": ["./.agents/skills"]
+    }
+  ]
+}

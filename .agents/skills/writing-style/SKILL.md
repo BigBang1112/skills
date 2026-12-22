@@ -34,6 +34,7 @@ For a README also use the `readme` skill, for changelogs and commits the `releas
 
 - Promotional words: powerful, seamless, robust, blazing fast, cutting-edge, effortless.
 - Filler: "In this section we will", "It's worth noting that", "Whether you're a beginner or an expert".
+- Contrast for effect: "It's X, not Y", "not just X but Y", "X rather than Y". Say what it is and stop. Name the other option only when a reader would likely assume or pick it, and then say it once.
 - Emoji in headings and closing summaries that repeat the page.
 - Invented support, numbers, versions, or dates. Keep plans apart from what works now.
 
@@ -46,6 +47,7 @@ For a README also use the `readme` skill, for changelogs and commits the `releas
 | ARM64 is fully supported. | ARM64 images are available, but only tested on one device so far. |
 | Please note that it is important to only call this once. | Call this **only once**, at the start of the program. |
 | The cache is optional: it only helps with large files. | The cache only helps with large files. |
+| This is a command-line tool, not a full application. | This is a command-line tool. |
 | It leverages a robust retry mechanism. | Failed requests are retried 3 times. |
 
 ## App text and errors
