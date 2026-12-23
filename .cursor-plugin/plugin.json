@@ -1,0 +1,10 @@
+{
+  "name": "skills",
+  "displayName": "Skills",
+  "description": "C# style, .NET setup, testing and releases, MCP servers, READMEs, release notes, and writing style",
+  "author": {
+    "name": "BigBang1112"
+  },
+  "license": "MIT",
+  "skills": "./.agents/skills/"
+}

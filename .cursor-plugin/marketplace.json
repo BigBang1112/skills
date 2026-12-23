@@ -1,0 +1,15 @@
+{
+  "name": "bigbang1112",
+  "owner": {
+    "name": "BigBang1112"
+  },
+  "metadata": {
+    "description": "Skills for .NET projects and writing"
+  },
+  "plugins": [
+    {
+      "name": "skills",
+      "source": "./"
+    }
+  ]
+}

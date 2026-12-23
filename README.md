@@ -1,6 +1,6 @@
 # Skills
 
-Skills that teach coding agents how I build .NET projects and write about them. They follow the open `SKILL.md` format and are made for Claude Code, Codex, and other agents that support it.
+Skills that teach coding agents how I build .NET projects and write about them.
 
 These are my own conventions. Fork the repository if yours differ.
 
@@ -19,22 +19,35 @@ These are my own conventions. Fork the repository if yours differ.
 
 ## Install
 
-### Claude Code
+Run this from the project where you want to use the skills. You'll need Node.js 22.20 or newer for the [Skills CLI](https://github.com/vercel-labs/skills#quick-start).
 
-Run these inside Claude Code:
+```sh
+npx skills add BigBang1112/skills
+```
+
+Choose the skills you want and the agents that should use them. Add `-g` to install them across projects.
+
+For a manual install, copy the skill folders you want from [.agents/skills](.agents/skills) into the skills directory your agent reads. Keep each folder intact so its templates are available too.
+
+### Install as a plugin
+
+The `skills` plugin installs the whole collection. Run these commands inside Claude Code or GitHub Copilot CLI.
 
 ```text
 /plugin marketplace add BigBang1112/skills
 /plugin install skills@bigbang1112
 ```
 
-Claude picks a skill when the task matches its description. You can also start one yourself, such as `/skills:readme`.
+For Codex, run these in your terminal.
 
-### Other agents
+```sh
+codex plugin marketplace add BigBang1112/skills
+codex plugin add skills@bigbang1112
+```
 
-Copy the folders you want from [.agents/skills](.agents/skills) to `.agents/skills` in your project. Some agents read skills from a different folder, so check their documentation.
+In Cursor, open **Customize**, import `https://github.com/BigBang1112/skills` using **From GitHub Repository**, then install `skills`.
 
-[AGENTS.md](AGENTS.md) has the general working rules that go with the skills. The plugin **doesn't install it**, so copy it to your project if you want them.
+Copy [AGENTS.md](AGENTS.md) to your project if you also want the general working rules.
 
 ## License
 
