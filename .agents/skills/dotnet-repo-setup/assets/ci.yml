@@ -24,6 +24,7 @@ jobs:
       - run: dotnet restore App.slnx
       - run: dotnet tool restore
       - run: dotnet format whitespace App.slnx --verify-no-changes --no-restore
+      - run: dotnet format style App.slnx --severity error --verify-no-changes --no-restore
       - run: dotnet build App.slnx --configuration Release --no-restore
       - run: >
           dotnet test --solution App.slnx --configuration Release --no-build

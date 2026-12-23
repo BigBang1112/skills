@@ -13,7 +13,7 @@ The surrounding code and `.editorconfig` come first. Use the newest language fea
 - Nest a type only when it is small, private, and used by its outer type alone. Otherwise give it its own file.
 - File-scoped namespaces, `using` directives on top, and only the ones the file needs.
 - `var` for locals, braces on every block, a blank line between logical groups.
-- Private fields in plain camelCase, with `this.field = field` in constructors. Keep `_field` in projects that already use it.
+- Private fields in plain camelCase. Write `this.` only when a parameter or local has the same name, such as `this.field = field` in a constructor. Keep `_field` in projects that already use it.
 - `internal sealed` by default. Make a type public only when another assembly needs it.
 - Records for data, primary constructors when parameters are only stored, collection expressions, pattern matching, and raw strings for embedded text.
 - Check for null with `is not null`, not `is { } value`, even if the expression repeats. Use a local only when repeating it is slow or could give a different result.

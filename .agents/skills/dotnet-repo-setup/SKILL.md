@@ -76,8 +76,11 @@ Target framework, quality gates, test and coverage rules, how a release is made.
 
 ```sh
 dotnet format whitespace App.slnx --verify-no-changes
+dotnet format style App.slnx --severity error --verify-no-changes
 dotnet build App.slnx
 dotnet test --solution App.slnx --no-build
 ```
+
+The build misses an unnecessary `this.` (`IDE0003`), so the style check catches it. Run it without `--verify-no-changes` to fix the code.
 
 Fix the cause of a warning. If a rule is wrong for one place, suppress it there with a comment that says why.
