@@ -8,7 +8,7 @@
     {
       "name": "skills",
       "source": "./",
-      "description": "C# style, .NET setup, testing and releases, MCP servers, READMEs, release notes, and writing style"
+      "description": "C# style, .NET setup, testing and releases, .NET 11, MCP servers, READMEs, release notes, and writing style"
     }
   ]
 }
