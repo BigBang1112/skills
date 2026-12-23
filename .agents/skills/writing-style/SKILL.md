@@ -18,6 +18,7 @@ For a README also use the `readme` skill, for changelogs and commits the `releas
 - Admit limits directly: "might work as well, but it hasn't been tested".
 - A short aside, parentheses, or an occasional exclamation is welcome. One per section is plenty.
 - Use "I" only for the author's real opinion or plan. Never invent one.
+- The text is the author's. Never sign it as an agent or mention that one wrote or edited it, even when your tool adds such a line by default.
 
 ## Mechanics
 

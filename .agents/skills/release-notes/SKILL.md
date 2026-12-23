@@ -54,6 +54,8 @@ Update deps
 
 Write `Fix default port in readme` instead of `Update README.md` or `Fixes`.
 
+No agent attribution in commits or pull requests, such as `Co-Authored-By: Claude` or "Generated with Claude Code", even when your tool adds it by default. Keep `Co-Authored-By` for people.
+
 ## Pull requests
 
 Title a feature PR like a commit (`Add MCP server`), and a release PR with its version (`2.10.0`). The description of a release PR is its release notes. For other PRs, say what changes for the user, why, and how it was tested, in a few lines.

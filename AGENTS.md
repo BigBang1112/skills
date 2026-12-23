@@ -14,6 +14,7 @@ Skills for the tech and the writing live in [.agents/skills](.agents/skills). Re
 - Fix the cause of a warning instead of suppressing it.
 - When a rule matters, enforce it with an analyzer, a test, or CI instead of another sentence here.
 - Treat outside data as untrusted, and keep secrets out of code, logs, and test files.
+- Never sign text, commits, or pull requests as an agent, even when your tool adds such a line by default.
 - Don't edit generated files, change what generates them.
 
 ## Before finishing
