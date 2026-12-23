@@ -1,11 +1,11 @@
 ---
 name: dotnet-11
-description: Use and migrate to .NET 11 and C# 15 - union types, closed hierarchies, new library APIs for processes, JSON, streams, HTTP and validation, Runtime Async, SDK commands, Blazor changes, and breaking changes. Use when writing or reviewing code that targets net11.0, when moving a project to it, or when something behaves differently after the upgrade.
+description: Use and migrate to .NET 11 and C# 15 - union types, closed hierarchies, new library APIs for processes, JSON, streams, HTTP and validation, Runtime Async, SDK commands, Blazor changes, and breaking changes. Use when moving a project to net11.0, when using or looking up a feature or API new in .NET 11 or C# 15, or when something behaves differently after the upgrade. Not needed for other work in a project that already targets net11.0.
 ---
 
 # .NET 11
 
-.NET 11 is released and C# 15 is its default language version. Prefer what it has built in over a new package or a hand-written helper, but don't rewrite working code just to use it.
+.NET 11 is released and C# 15 is its default language version.
 
 For a new repository use the `dotnet-repo-setup` skill. Other areas have their own pages: [ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-11), [Blazor](https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-11?view=aspnetcore-11.0#blazor), [EF Core](https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/whatsnew), [Windows Forms](https://learn.microsoft.com/en-us/dotnet/desktop/winforms/whats-new/net110), [WPF](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/whats-new/net110).
 
@@ -42,7 +42,6 @@ var message = result switch
 HashSet<string> names = [with(StringComparer.OrdinalIgnoreCase), .. input];
 ```
 
-- Leave out the `_` arm when switching over a union or a closed type. The compiler then warns (`CS8509`) when a new case isn't handled.
 - **A `default` union has no case**, so the switch above throws on it. Watch for unset fields and array items.
 - A `closed` class is already abstract, and only its own assembly can derive from it. Seal the derived types or close them too, otherwise others can still derive from those.
 - `union` and `closed` need types that only .NET 11 has, so they **don't compile for older targets**. The other three do with `LangVersion` 15.

@@ -15,7 +15,7 @@ These are my own conventions. Fork the repository if yours differ.
 | [dotnet-11](.agents/skills/dotnet-11/SKILL.md) | .NET 11 and C# 15 features and migration |
 | [mcp-server](.agents/skills/mcp-server/SKILL.md) | MCP servers and their tools |
 | [readme](.agents/skills/readme/SKILL.md) | README files, with templates |
-| [release-notes](.agents/skills/release-notes/SKILL.md) | Changelogs, commit messages, and pull requests |
+| [changes-writing](.agents/skills/changes-writing/SKILL.md) | Commit messages, pull requests, and changelogs |
 | [writing-style](.agents/skills/writing-style/SKILL.md) | The voice of docs, app text, and replies |
 
 ## Install
@@ -27,6 +27,14 @@ npx skills add BigBang1112/skills
 ```
 
 Choose the skills you want and the agents that should use them. Add `-g` to install them across projects.
+
+Some skills rely on others, so install these together:
+
+| Skill | Also install |
+| --- | --- |
+| `readme` | `writing-style` |
+| `dotnet-release` | `changes-writing`, `dotnet-repo-setup` |
+| `dotnet-repo-setup` | `dotnet-testing` |
 
 For a manual install, copy the skill folders you want from [.agents/skills](.agents/skills) into the skills directory your agent reads. Keep each folder intact so its templates are available too.
 

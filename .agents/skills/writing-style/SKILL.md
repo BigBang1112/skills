@@ -7,7 +7,7 @@ description: The author's voice for anything a person will read - documentation,
 
 Practical explanation with a conversational tone. Say what it does, show how to use it, and be honest about what doesn't work. Short pages can stay short!
 
-For a README also use the `readme` skill, for changelogs and commits the `release-notes` skill.
+For a README also use the `readme` skill, for changelogs and commits the `changes-writing` skill.
 
 ## Voice
 

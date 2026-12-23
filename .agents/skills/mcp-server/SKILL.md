@@ -1,6 +1,6 @@
 ---
 name: mcp-server
-description: Design and build MCP servers - transport, tools, refusals, permissions, and tests, with a C# example. Use when creating or changing an MCP server, adding tools for AI agents, or exposing an app or API to Claude, Codex, or another MCP client.
+description: Design and build MCP servers - transport, tools, refusals, permissions, and tests. Use when creating or changing an MCP server, adding tools for AI agents, or exposing an app or API to Claude, Codex, or another MCP client.
 ---
 
 # MCP servers

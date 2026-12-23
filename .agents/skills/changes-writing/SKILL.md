@@ -1,9 +1,9 @@
 ---
-name: release-notes
-description: Write changelogs, GitHub release notes, NuGet PackageReleaseNotes, commit messages, and pull request titles and descriptions. Use when committing, opening or updating a PR, or preparing notes for a release.
+name: changes-writing
+description: Write commit messages, pull request titles and descriptions, changelogs, GitHub release notes, and NuGet PackageReleaseNotes. Use when committing, opening or updating a PR, or preparing notes for a release.
 ---
 
-# Release notes and commits
+# Writing about changes
 
 ## Release notes
 

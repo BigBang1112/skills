@@ -5,7 +5,7 @@ description: C# conventions for naming, file layout, comments, async, JSON, logg
 
 # C# style
 
-The surrounding code and `.editorconfig` come first. Use the newest language features that the project's `LangVersion` and target frameworks allow.
+The surrounding code and `.editorconfig` come first. Use the newest language features that the project's `LangVersion` and target frameworks allow. Prefer what .NET has built in over a new package or a hand-written helper, but don't rewrite working code just to use it.
 
 ## Layout and naming
 
@@ -16,6 +16,8 @@ The surrounding code and `.editorconfig` come first. Use the newest language fea
 - Private fields in plain camelCase. Write `this.` only when a parameter or local has the same name, such as `this.field = field` in a constructor. Keep `_field` in projects that already use it.
 - `internal sealed` by default. Make a type public only when another assembly needs it.
 - Records for data, primary constructors when parameters are only stored, collection expressions, pattern matching, and raw strings for embedded text.
+- When every target is `net11.0` or newer, use a `union` for a value that is one of several unrelated types, and a `closed` base type for a fixed set of derived types. The `dotnet-11` skill has the details.
+- Leave out the `_` arm when switching over a union or a closed type. The compiler then warns (`CS8509`) when a new case isn't handled.
 - Check for null with `is not null`, not `is { } value`, even if the expression repeats. Use a local only when repeating it is slow or could give a different result.
 - Name things after what they mean to the user of the code. Avoid `Helper`, `Manager`, and `Utils` when a precise name exists.
 

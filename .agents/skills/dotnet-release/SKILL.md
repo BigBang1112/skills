@@ -12,7 +12,7 @@ A `v*` tag starts a release and a workflow builds it. Preparing a release doesn'
 - Patch for compatible fixes, minor for features, major for breaking changes. Below 1.0, a minor version may break.
 - Bump every package whose shipped content changed, and packages whose packed dependencies changed. Tests and tooling alone need no bump.
 - Never reuse a published version. If a tag's build failed before anything was published, the tag can move to the fixed commit.
-- Write the notes with the `release-notes` skill.
+- Write the notes with the `changes-writing` skill.
 
 ## Before tagging
 
